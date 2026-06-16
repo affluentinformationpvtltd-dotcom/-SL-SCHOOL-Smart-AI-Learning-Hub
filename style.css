@@ -1,0 +1,87 @@
+/* Custom CSS Styles for SL School */
+
+.custom-header {
+    background-color: #020617;
+    border-color: #1e293b;
+}
+
+.logo-container {
+    background: linear-gradient(to top right, #f59e0b, #ea580c);
+}
+
+.pdf-btn {
+    background: linear-gradient(to right, #2563eb, #4f46e5);
+}
+.pdf-btn:hover {
+    background: linear-gradient(to right, #1d4ed8, #4338ca);
+}
+
+.sidebar-bg {
+    background-color: rgba(2, 6, 23, 0.4);
+    border-color: #1e293b;
+}
+
+.lang-bar {
+    background-color: #0f172a;
+    border-color: #1e293b;
+}
+
+.search-input, .chat-input-field {
+    background-color: #0f172a;
+    border-color: #1e293b;
+}
+.search-input:focus, .chat-input-field:focus {
+    border-color: #f59e0b;
+}
+
+.status-bar {
+    background-color: rgba(2, 6, 23, 0.3);
+    border-color: #1e293b;
+}
+
+.status-badge {
+    color: #34d399;
+    background-color: rgba(52, 211, 153, 0.1);
+}
+
+.icon-wrapper {
+    border-color: rgba(245, 158, 11, 0.2);
+    background-color: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+}
+
+.ai-msg {
+    background-color: #020617;
+    border-color: #1e293b;
+}
+
+.student-msg {
+    background: linear-gradient(to bottom right, #4f46e5, #2563eb);
+    border-color: #6366f1;
+}
+
+.student-icon-wrapper {
+    border-color: rgba(99, 102, 241, 0.3);
+    background-color: rgba(99, 102, 241, 0.2);
+    color: #818cf8;
+}
+
+.chat-footer {
+    background-color: rgba(2, 6, 23, 0.8);
+    border-color: #1e293b;
+}
+
+.footer-btn {
+    background-color: #0f172a;
+    border-color: #1e293b;
+}
+.footer-btn:hover {
+    background-color: #1e293b;
+}
+
+.send-btn {
+    background: linear-gradient(to right, #f59e0b, #ea580c);
+}
+.send-btn:hover {
+    background: linear-gradient(to right, #d97706, #dd6b20);
+}

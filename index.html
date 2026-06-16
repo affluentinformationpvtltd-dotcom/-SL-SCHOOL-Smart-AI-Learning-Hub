@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SL School - Smart AI Hub</title>
+    
+    <!-- Tailwind CSS (UI එක හැඩගැන්වීමට) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome Icons (අයිකන සඳහා) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- html2pdf.js (PDF ලබාගැනීමට) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <!-- අපේ වෙනමම ඇති CSS ගොනුව සම්බන්ධ කිරීම -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- TOP HEADER NAVIGATION (SL SCHOOL BRANDING & LOGO) -->
+    <header id="app-header" class="custom-header sticky top-0 z-50 flex items-center justify-between px-6 py-4 border-b shadow-xl">
+        <div class="flex items-center space-x-3">
+            <!-- SL SCHOOL EXCLUSIVE VECTOR LOGO (SVG) -->
+            <div class="logo-container w-12 h-12 flex items-center justify-center rounded-xl shadow-lg relative">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7 text-white">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+                <!-- AI Sparkle Effect -->
+                <span class="absolute -top-1 -right-1 flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-yellow-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-yellow-500"></span>
+                </span>
+            </div>
+            <div>
+                <h1 class="text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-amber-400 to-orange-500 tracking-wider font-sans">
+                    SL SCHOOL
+                </h1>
+                <p class="text-[10px] text-slate-500 font-mono tracking-widest uppercase">Smart AI Learning Hub</p>
+            </div>
+        </div>
+
+        <!-- MASTER EXPORT TO PDF BUTTON -->
+        <button onclick="exportFullPDF()" class="pdf-btn flex items-center space-x-2 text-white font-semibold px-5 py-2.5 rounded-xl transition-all shadow-md transform hover:-translate-y-0.5 cursor-pointer">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>Download Study PDF</span>
+        </button>
+    </header>
+
+    <!-- MAIN FRAMEWORK CONTAINER -->
+    <div id="pdf-content" class="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+        
+        <!-- LEFT SIDEBAR: SMART RESOURCE FINDER -->
+        <section class="lg:col-span-5 sidebar-bg p-6 border-r flex flex-col space-y-5">
+            <div>
+                <div class="flex items-center space-x-2 text-amber-400 mb-2">
+                    <i class="fa-solid fa-book-open text-lg"></i>
+                    <h2 class="text-lg font-bold">Smart Resource Finder (පොත්පත්)</h2>
+                </div>
+                <p class="text-xs text-slate-400">පෙළපොත් සහ පසුගිය විභාග ප්‍රශ්න පත්‍ර භාෂා 3න්ම මෙතනින් සොයන්න.</p>
+            </div>
+
+            <!-- LANGUAGE TOGGLE CHIPS -->
+            <div class="lang-bar flex p-1 rounded-xl border space-x-1">
+                <button onclick="filterLanguage('all')" id="btn-all" class="flex-1 py-2 text-xs font-bold rounded-lg transition-all bg-amber-500 text-slate-950 cursor-pointer">
+                    <i class="fa-solid fa-earth-asia mr-1"></i>All / සියල්ල
+                </button>
+                <button onclick="filterLanguage('sinhala')" id="btn-sinhala" class="flex-1 py-2 text-xs font-bold rounded-lg transition-all text-slate-400 hover:text-slate-200 cursor-pointer">
+                    සිංහල
+                </button>
+                <button onclick="filterLanguage('english')" id="btn-english" class="flex-1 py-2 text-xs font-bold rounded-lg transition-all text-slate-400 hover:text-slate-200 cursor-pointer">
+                    English
+                </button>
+                <button onclick="filterLanguage('tamil')" id="btn-tamil" class="flex-1 py-2 text-xs font-bold rounded-lg transition-all text-slate-400 hover:text-slate-200 cursor-pointer">
+                    தமிழ்
+                </button>
+            </div>
+
+            <!-- SEARCH BAR INPUT ELEMENT -->
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-4 text-slate-500 text-sm"></i>
+                <input 
+                    type="text" 
+                    id="book-search" 
+                    oninput="searchBooks()"
+                    placeholder="පොතේ නම, ශ්‍රේණිය හෝ විෂය ලියන්න (Search books...)"
+                    class="search-input w-full text-slate-200 pl-11 pr-4 py-3 rounded-xl border focus:outline-none text-xs transition-all placeholder-slate-500"
+                >
+            </div>
+
+            <!-- DYNAMIC BOOKS DISPLAY LIST -->
+            <div id="books-container" class="flex-1 overflow-y-auto space-y-3 max-h-[400px] pr-2">
+                <!-- JS මඟින් පොත් ලෝඩ් වේ -->
+            </div>
+        </section>
+
+        <!-- RIGHT PANEL: MULTIMODAL AI CHAT INTERFACE -->
+        <section class="lg:col-span-7 flex flex-col bg-slate-900/20">
+            
+            <!-- TOP LIVE STATUS INDICATOR -->
+            <div class="status-bar px-6 py-3 border-b flex items-center justify-between text-xs">
+                <div class="flex items-center space-x-2 text-slate-400">
+                    <i class="fa-solid fa-graduation-cap text-emerald-400"></i>
+                    <span>SL School National Syllabus Assistant</span>
+                </div>
+                <div class="status-badge flex items-center space-x-1.5 font-bold px-2.5 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span>AI Engine Online</span>
+                </div>
+            </div>
+
+            <!-- CHAT CHRONOLOGY STREAM CONTAINER -->
+            <div id="chat-box" class="flex-1 overflow-y-auto p-6 space-y-4 max-h-[450px]">
+                <div class="flex justify-start">
+                    <div class="flex items-start space-x-3 max-w-[85%]">
+                        <div class="icon-wrapper p-2 rounded-xl border text-xs">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <div class="ai-msg p-4 rounded-2xl border text-sm">
+                            ආයුබෝවන්! <b>SL School AI සහායකයා</b> වෙත සාදරයෙන් පිළිගනිමු. ඔයාට අවශ්‍ය ඕනෑම පෙළපොතක් වම්පසින් සොයාගන්න පුළුවන්. අධ්‍යාපනික ගැටළු (සිංහල, English, தமிழ் හෝ Tanglish මාධ්‍යයෙන්) මෙතැනින් මගෙන් අහන්න!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MULTIMODAL INPUT PANEL -->
+            <footer class="chat-footer p-4 border-t">
+                <div class="flex items-center space-x-3">
+                    <button class="footer-btn p-3.5 border text-slate-400 hover:text-amber-400 rounded-xl transition shadow-md cursor-pointer" title="Upload Photo">
+                        <i class="fa-solid fa-camera text-base"></i>
+                    </button>
+
+                    <button class="footer-btn p-3.5 border text-slate-400 hover:text-amber-400 rounded-xl transition shadow-md cursor-pointer" title="Voice Input">
+                        <i class="fa-solid fa-microphone text-base"></i>
+                    </button>
+
+                    <input 
+                        type="text" 
+                        id="chat-input"
+                        placeholder="ප්‍රශ්නය මෙතැන ලියන්න (Type your question here)..."
+                        class="chat-input-field flex-1 text-slate-200 placeholder-slate-500 px-4 py-3.5 rounded-xl border focus:outline-none text-xs transition-all"
+                        onkeypress="if(event.key === 'Enter') sendMessage()"
+                    >
+
+                    <button onclick="sendMessage()" class="send-btn p-3.5 text-slate-950 font-bold rounded-xl transition shadow-lg cursor-pointer">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </footer>
+        </section>
+    </div>
+
+    <!-- අපේ වෙනමම ඇති JavaScript ගොනුව සම්බන්ධ කිරීම -->
+    <script src="script.js"></script>
+</body>
+</html>
